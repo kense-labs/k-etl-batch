@@ -1,0 +1,8 @@
+{
+  "scope": "ETL 批次协调器，校验批大小不超限且全部记录有效后原子提交并推进检查点，任何脏记录触发整批回滚。",
+  "domain": "批上限 2..3、记录数 0..4 与脏记录标记 0..1 共 32 组批次提交。",
+  "mutant": [
+    "    if rows <= 0 || rows > coord.max_batch || rows > vals.len {",
+    "    if rows <= 0 || rows >= coord.max_batch || rows > vals.len {"
+  ]
+}
