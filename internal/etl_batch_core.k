@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_batch_core;
 
 import std;
 
