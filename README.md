@@ -1,6 +1,6 @@
 # k-etl-batch
 
-K0744 · 批次协调 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0744 · 批次协调 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 ETL 批次协调器，校验批大小不超限且全部记录有效后原子提交并推进检查点，任何脏记录触发整批回滚。
 
@@ -11,7 +11,7 @@ ETL 批次协调器，校验批大小不超限且全部记录有效后原子提�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import etl_batch;`：
 
 ```sh
-k add kense-labs/k-etl-batch --version "^0.1.0"
+k add kense-labs/k-etl-batch --version "^0.1.1"
 k lock
 k audit
 ```
