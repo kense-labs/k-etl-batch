@@ -11,5 +11,8 @@ fn main() {
     let bad = etl_batch::commit_batch(c, bad_v[..], 2);
     assert(!bad.ok && bad.rc == 2 && c.checkpoint == 1 && c.committed_rows == 3);
     assert(etl_batch::batch_diagnostic(bad.rc) == "invalid record in batch; checkpoint unchanged");
+    // edge coverage
+    let inv = etl_batch::commit_batch(c, ok_v[..], 0);
+    assert(!inv.ok && inv.rc == 1 && etl_batch::batch_diagnostic(inv.rc) == "batch size empty or exceeds max_batch");
     print("E2E OK");
 }
