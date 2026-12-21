@@ -16,13 +16,13 @@ struct CommitOutcome {
     committed:  i64  = 0,
 }
 
-fn batch_diagnostic(rc: i64) -> const u8[:] {
+inline fn batch_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "batch size empty or exceeds max_batch"; }
     return "invalid record in batch; checkpoint unchanged";
 }
 
-fn commit_batch(coord: BatchCoord&, vals: const i64[:], rows: i64) -> CommitOutcome {
+inline fn commit_batch(coord: BatchCoord&, vals: const i64[:], rows: i64) -> CommitOutcome {
     if rows <= 0 || rows > coord.max_batch || rows > vals.len {
         return CommitOutcome { ok: false, rc: 1, checkpoint: coord.checkpoint, committed: 0 };
     }
